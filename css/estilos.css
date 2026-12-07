@@ -1,0 +1,671 @@
+:root {
+  /* Paleta "Olivar": 2 principales (vino + naranja) y el resto como acentos (lima, rosa, oliva, crema) */
+  --vino: #330b0b;            /* PRINCIPAL 1: títulos, header, texto, secciones oscuras */
+  --vino-dark: #1f0505;
+  --naranja: #ec7537;         /* PRINCIPAL 2: marquesina, tarjeta destacada, pestaña activa (siempre con texto vino; NO en botones) */
+  --lima: #dedf6c;            /* acento: sellos, acordeón, números de paso, resaltes */
+  --rosa: #f3beea;            /* acento: secciones claras, fondo de fotos, footer */
+  --rosa-soft: #fae0f4;
+  --oliva: #5f5c19;           /* acento: bloque de las franjas foto + color, logo */
+  --crema: #f9f1ec;           /* acento: tarjetas informativas */
+
+  /* Aliases semánticos (mismos roles que en SOS Can) */
+  --forest: var(--vino);            /* tinta de marca */
+  --forest-dark: var(--vino-dark);
+  --amarillo: var(--naranja);       /* fill brillante (alias heredado de SOS Can) */
+  --sage: var(--rosa);              /* fondo suave de fotos */
+  --tinta: var(--vino);             /* texto sobre naranja/lima */
+  --black: #2b0909;                 /* casi-negro vino (texto de cuerpo) */
+  --gray: #5a4843;
+  --content-max: 1400px;
+  /* Escala tipográfica unificada (fluida con clamp) */
+  --fs-hero: clamp(2.4rem, 5.5vw, 3.9rem);
+  --fs-hero-lead: clamp(1.1rem, 1.9vw, 1.4rem);
+  --fs-titulo: clamp(1.85rem, 4.2vw, 2.9rem);
+  --fs-lead: clamp(1.05rem, 1.6vw, 1.22rem);
+  --fs-h3: clamp(1.15rem, 1.5vw, 1.4rem);
+}
+
+* { box-sizing: border-box; }
+
+/* saca el bullet y el padding del ul */
+ul.row, ul.lista-limpia {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #fff;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  color: var(--black);
+  background: #fff;
+  line-height: 1.6;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+.contenedor {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+/* contenedor angosto para FAQ y formularios */
+.contenedor--angosto { max-width: 760px; }
+
+/* --- Tipografía --- */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--forest);
+  margin: 0 0 16px;
+  line-height: 1.15;
+}
+h1, h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-optical-sizing: auto;
+}
+h3, h4, h5, h6 { font-family: 'Manrope', sans-serif; font-weight: 800; }
+h2 { font-size: var(--fs-titulo); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: 1.2rem; }
+
+/* etiqueta chica arriba de un h2 (no es un h6 real, es solo un label) */
+.eyebrow {
+  display: block;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--forest);
+  margin: 0 0 16px;
+  line-height: 1.15;
+}
+
+p { margin: 0 0 16px; text-align: left; }
+a { color: inherit; text-decoration: none; }
+.bold { font-weight: bold; }
+[hidden] { display: none !important; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* --- Botones: VINO con texto blanco (17,6:1); hover/focus/active pasan a lima con texto vino (12,5:1).
+   El naranja no se usa en botones: cercano al rojo, se puede leer como error. Queda para fondos y destacados. --- */
+.boton {
+  display: inline-block;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  background: var(--vino);
+  color: #fff;
+  padding: 12px 34px;
+  border-radius: 8px;
+  border: 2px solid var(--vino);
+  cursor: pointer;
+  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+}
+.boton:focus-visible { background: var(--lima); color: var(--vino); outline: 3px solid var(--vino); outline-offset: 2px; }
+.boton--oscuro { background: var(--vino); color: #fff; }   /* hoy igual al base; se mantiene la clase por compatibilidad */
+/* Para fondos oscuros (hero, bloque oliva, sección vino): lima con texto vino */
+.boton--claro { background: var(--lima); color: var(--vino); }   /* mantiene el borde vino del .boton base */
+.boton--claro:focus-visible { background: #fff; color: var(--vino); outline-color: var(--lima); }
+.boton--chico { padding: 9px 24px; font-size: 0.95rem; }
+/* Cuando el botón lleva también .btn (lo pide la consigna del formulario), sus estados
+   :hover / :active / :focus de Bootstrap leen estas variables: se cargan con la paleta. */
+.boton.btn {
+  --bs-btn-hover-bg: var(--lima); --bs-btn-hover-color: var(--vino); --bs-btn-hover-border-color: var(--vino);
+  --bs-btn-active-bg: var(--lima); --bs-btn-active-color: var(--vino); --bs-btn-active-border-color: var(--vino);
+  --bs-btn-disabled-bg: var(--vino); --bs-btn-disabled-color: #fff; --bs-btn-disabled-border-color: var(--vino);
+  --bs-btn-disabled-opacity: 0.7; --bs-btn-focus-box-shadow: none; line-height: inherit;
+}
+/* :hover solo con mouse real: en touch el botón no queda "pegado" */
+@media (hover: hover) {
+  .boton:hover { background: var(--lima); color: var(--vino); }
+  .boton--claro:hover { background: #fff; color: var(--vino); }
+}
+@media (max-width: 767.98px) {
+  .boton:active { background: var(--lima); color: var(--vino); }
+  .boton--claro:active { background: #fff; color: var(--vino); }
+}
+
+/* --- Header / Nav --- */
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(51,11,11,0.12);
+}
+.encabezado__fila {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 20px;
+}
+.navbar.nav {
+  display: block;
+  position: static;               /* el menú mobile se ancla al header, no al nav */
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+}
+.nav__barra { display: flex; align-items: center; gap: 18px; }
+
+/* Logo: background-image del <h1>; el texto queda en el HTML (SEO/lectores) pero se oculta con text-indent */
+.nav__logo {
+  margin: 0;
+  flex-shrink: 0;
+  width: 156px;
+  height: 40px;
+  background: url('../img/logo.svg') left center / contain no-repeat;
+  overflow: hidden;
+  white-space: nowrap;
+  text-indent: -9999px;
+}
+.nav__logo a { display: block; width: 100%; height: 100%; }
+
+.nav__acciones { display: flex; align-items: center; gap: 14px; margin-left: auto; flex: 0 0 auto; }
+.nav__cta {
+  display: none;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  background: var(--vino);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+/* Hamburguesa: barras oliva oscuro que se transforman en X (solo mobile) */
+.nav__toggle { position: relative; width: 34px; height: 28px; padding: 0; border: none; background: none; box-shadow: none; }
+.nav__toggle:focus { box-shadow: none; }
+.nav__toggle:focus-visible { outline: 3px solid var(--vino); outline-offset: 2px; }
+.nav__toggle-bar {
+  position: absolute; left: 5px; right: 5px; height: 3px; border-radius: 2px;
+  background: var(--vino);
+  transition: transform .22s ease, opacity .18s ease, top .22s ease;
+}
+.nav__toggle-bar:nth-child(1) { top: 6px; }
+.nav__toggle-bar:nth-child(2) { top: 13px; }
+.nav__toggle-bar:nth-child(3) { top: 20px; }
+.nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(1) { top: 13px; transform: rotate(45deg); }
+.nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(2) { opacity: 0; }
+.nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(3) { top: 13px; transform: rotate(-45deg); }
+
+/* Menú mobile = collapse de Bootstrap (sin JS propio) */
+.nav__mobile { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-top: 1px solid var(--rosa-soft); }
+.nav__lista { list-style: none; margin: 0; padding: 8px 20px 16px; }
+.nav__lista a { font-weight: 700; font-size: 0.95rem; color: var(--forest); display: block; padding: 10px 0; text-align: center; }
+.nav__lista a[aria-current="page"],
+.subnav__lista a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--naranja);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 6px;
+}
+.nav__lista a[aria-current="page"] { color: var(--black); text-underline-offset: 4px; }
+
+.subnav__lista {
+  list-style: none; margin: 0; padding: 0;
+  display: none;
+  flex: 1 1 auto; align-items: center; justify-content: center; flex-wrap: nowrap;
+}
+.subnav__lista li { padding: 0 9px; }
+.subnav__lista a { font-family: 'Fraunces', serif; font-weight: 700; font-size: 0.92rem; color: var(--forest); white-space: nowrap; }
+
+@media (min-width: 768px) {   /* tablet: todo en una línea, sin hamburguesa (hallazgo del nav) */
+  .subnav__lista { display: flex; }
+  .nav__mobile { display: none !important; }
+  .nav__toggle { display: none; }
+  .nav__logo { width: 180px; height: 46px; }
+  .subnav__lista li { padding: 0 6px; }
+  .subnav__lista a { font-size: 0.85rem; }
+}
+@media (min-width: 992px) {   /* desktop: aparece el CTA */
+  .nav__cta { display: inline-block; }
+  .nav__logo { width: 210px; height: 54px; }
+  .subnav__lista li { padding: 0 10px; }
+  .subnav__lista a { font-size: 0.95rem; }
+}
+@media (min-width: 1200px) {
+  .nav__logo { width: 235px; height: 60px; }
+  .subnav__lista li { padding: 0 16px; }
+  .subnav__lista a { font-size: 1.05rem; }
+}
+
+/* --- Hero de foto completa con texto superpuesto --- */
+.hero-foto {
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  padding: 56px 0;
+  color: #fff;
+  overflow: hidden;
+}
+@media (min-width: 768px) { .hero-foto { padding: 72px 0; } }
+@media (min-width: 992px) { .hero-foto { min-height: 620px; } }
+.hero-foto--interior { min-height: 340px; }
+@media (min-width: 992px) { .hero-foto--interior { min-height: 460px; } }
+.hero-foto__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.hero-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(51,11,11,0.72) 0%, rgba(51,11,11,0.84) 100%);   /* velo vino: el texto se lee aunque la foto sea clara (blanco ≥ 7:1, lima ≥ 5:1 en el peor caso) */
+  z-index: 1;
+}
+.hero-foto .contenedor { position: relative; z-index: 2; }
+.hero-foto__contenido { max-width: 620px; margin: 0; text-align: left; }
+.hero-foto h2 {
+  color: var(--lima);
+  font-size: var(--fs-hero);
+  text-shadow: 0 2px 18px rgba(0,0,0,0.65), 0 1px 3px rgba(0,0,0,0.5);
+}
+.hero-foto p { color: #fff; font-size: var(--fs-hero-lead); text-shadow: 0 2px 12px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.5); }
+
+/* --- Franja de datos tipo marquesina --- */
+.confianza { background: var(--naranja); color: var(--vino); padding: 24px 0; overflow: hidden; white-space: nowrap; }
+.confianza__lista {
+  display: inline-flex;
+  gap: 50px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0 25px;
+  animation: marquee 32s linear infinite;
+}
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (hover: hover) {
+  .confianza:hover .confianza__lista, .tira-marcas:hover .tira-marcas__lista { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confianza__lista, .tira-marcas__lista { animation: none; }
+}
+
+/* --- Secciones --- */
+.seccion { padding: 56px 0; position: relative; }
+@media (min-width: 768px) { .seccion { padding: 80px 0; } }
+.seccion[id], .franja[id] { scroll-margin-top: 120px; }
+.seccion--clara { background: var(--rosa); }
+.seccion--crema { background: var(--crema); }
+.seccion--oscura { background: var(--forest); color: #fff; }
+.seccion--oscura h2, .seccion--oscura h3, .seccion--oscura h4 { color: #fff; }
+.seccion--oscura .eyebrow { color: var(--lima); }
+.seccion__intro { max-width: 640px; margin: 0 0 36px; }
+.seccion__intro--centro { max-width: var(--content-max); margin: 0 0 24px; text-align: left; }
+.seccion__intro--centro h2 { margin-bottom: 0.6rem; }
+.seccion__intro--centro p { color: var(--forest); font-size: var(--fs-lead); line-height: 1.4; max-width: 42rem; margin: 0; text-wrap: balance; }   /* balance: reparte las líneas parejas, sin una palabra suelta al final */
+.seccion--oscura .seccion__intro--centro p { color: rgba(255,255,255,0.92); }
+
+/* desde desktop los títulos de sección y el hero se centran (el cuerpo de texto sigue a la izquierda en mobile/tablet) */
+@media (min-width: 992px) {
+  .hero-foto__contenido { margin: 0 auto; text-align: center; }
+  .seccion__intro.seccion__intro--centro { text-align: center; margin: 0 auto 24px; }
+  .seccion__intro--centro p { margin: 0 auto; text-align: center; }
+}
+
+/* --- Spots decorativos (solo desktop) --- */
+.seccion--con-spot { overflow: hidden; }
+.seccion--con-spot > .contenedor { position: relative; z-index: 1; }
+.spot { position: absolute; opacity: 0.18; pointer-events: none; z-index: 0; display: none; animation: spot-titilar 3.6s ease-in-out infinite; }
+@media (min-width: 1200px) { .spot { display: block; } }   /* solo con aire suficiente para no pisar texto */
+@keyframes spot-titilar { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.24; } }
+@media (prefers-reduced-motion: reduce) { .spot { animation: none; } }
+.spot--rama-der { top: 50px; right: 110px; width: 280px; }
+.spot--uvas-der { top: 40px; right: 140px; width: 130px; transform: rotate(10deg); }
+.spot--rama-izq { top: 60px; left: 100px; width: 260px; transform: scaleX(-1); }
+
+/* --- Tabs (nav-pills de Bootstrap con paleta de marca) --- */
+.nav-pills {
+  --bs-nav-pills-border-radius: 8px;
+  --bs-nav-pills-link-active-color: var(--vino);
+  --bs-nav-pills-link-active-bg: var(--naranja);
+  gap: 8px;
+}
+.nav-pills .nav-link {
+  color: var(--forest);
+  font-weight: 700;
+  border: 2px solid var(--forest);
+  padding: 10px 22px;
+}
+.nav-pills .nav-link:focus-visible { box-shadow: 0 0 0 3px var(--rosa); }
+@media (min-width: 768px) and (max-width: 991.98px) { .nav-pills.mb-4 { margin-bottom: 3rem !important; } }
+
+/* --- Tarjetas de producto (foto + texto suelto abajo) --- */
+.tarjeta-producto { background: none; }
+@media (min-width: 768px) and (max-width: 991.98px) {   /* tablet: grillas de 2 columnas con aire a los costados */
+  .row.row-cols-sm-2:has(.tarjeta-producto, .tarjeta) { max-width: calc(100% - 5rem); margin-left: auto; margin-right: auto; }
+}
+.tarjeta-producto__foto {
+  position: relative;
+  aspect-ratio: 4/3;
+  border-radius: 18px;
+  background: var(--rosa);
+  transition: transform .4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow .4s ease-out;
+}
+.tarjeta-producto__foto img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; }
+@media (hover: hover) {
+  .tarjeta-producto:hover .tarjeta-producto__foto { transform: translateY(-6px) scale(1.015); box-shadow: 0 10px 22px rgba(51,11,11,0.12); }
+}
+/* sello redondo (reemplaza al corazón de SOS Can): etiqueta de la foto */
+.sello {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: var(--lima);
+  color: var(--vino);
+  font-weight: 800;
+  line-height: 1.08;
+  border-radius: 50%;
+  width: var(--sello-w, 96px);
+  height: var(--sello-w, 96px);
+  padding: 8px;
+  filter: drop-shadow(0 4px 8px rgba(51,11,11,0.22));
+}
+.tarjeta-producto__tag { position: absolute; top: -22px; right: -14px; z-index: 2; --sello-w: 92px; font-size: 0.68rem; }
+.tarjeta-producto__cuerpo { padding: 20px 4px; }
+.tarjeta-producto__cuerpo ul { margin: 0 0 18px; padding-left: 18px; font-size: 0.88rem; color: var(--gray); }
+
+/* --- Franja foto + bloque de color --- */
+.franja { display: grid; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .franja { grid-template-columns: 1fr 1fr; min-height: 420px; } }
+/* el mapa necesita ancho real: en tablet vuelve a 1 columna */
+@media (min-width: 768px) and (max-width: 991.98px) { .franja--mapa { grid-template-columns: 1fr; min-height: 0; } }
+.franja__foto { min-height: 260px; }
+.franja__foto img { width: 100%; height: 100%; object-fit: cover; }
+.franja__bloque { background: var(--oliva); color: #fff; padding: 40px 20px; display: flex; flex-direction: column; justify-content: center; }
+@media (min-width: 768px) { .franja__bloque { padding: 50px 40px; } }
+.franja__bloque h2 { color: var(--lima); }
+.franja__bloque p { font-size: var(--fs-lead); line-height: 1.6; }
+.franja__bloque .sello { align-self: flex-start; margin-bottom: 18px; --sello-w: 104px; font-size: 0.78rem; }
+
+/* --- Tarjetas (link completo o informativas) --- */
+.tarjeta {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--crema);
+  border-radius: 16px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform .4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow .4s ease-out;
+}
+/* elevación SOLO en tarjetas que son link completo, y solo con mouse (hallazgo "cards con apariencia de botón") */
+@media (hover: hover) {
+  a.tarjeta:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 10px 22px rgba(51,11,11,0.12); }
+}
+@media (max-width: 767.98px) {
+  a.tarjeta:active { transform: translateY(-6px) scale(1.015); box-shadow: 0 10px 22px rgba(51,11,11,0.12); }
+}
+a.tarjeta:focus-visible { outline: 3px solid var(--vino); outline-offset: 3px; }
+.tarjeta h3, .tarjeta h4 { margin-bottom: 8px; }
+.tarjeta p:last-child { margin-bottom: 0; }
+.tarjeta__icono { font-size: 2.2rem; line-height: 1; color: var(--vino); margin-bottom: 14px; }
+.tarjeta .boton { align-self: stretch; text-align: center; margin-top: auto; }
+.tarjeta__ir { margin-top: auto; padding-top: 14px; font-weight: 800; color: var(--vino); }
+.tarjeta.destacada { background: var(--naranja); color: var(--vino); }
+.tarjeta.destacada h3, .tarjeta.destacada h4 { color: var(--vino); }
+.seccion--oscura .tarjeta { background: rgba(255,255,255,0.08); color: #fff; }
+.seccion--oscura .tarjeta h3, .seccion--oscura .tarjeta h4 { color: var(--lima); }
+.seccion--oscura .tarjeta .tarjeta__icono { color: var(--lima); }
+.seccion--oscura .tarjeta p { color: rgba(255,255,255,0.92); }
+
+/* tarjetas de promoción */
+.promo { text-align: left; }
+.promo__pct { font-family: 'Fraunces', serif; font-weight: 700; font-size: clamp(3rem, 7vw, 4.6rem); line-height: 1; color: var(--vino); margin: 0 0 6px; }
+.promo__pct small { font-size: 0.4em; margin-left: 4px; }
+.tarjeta.destacada .promo__pct { color: var(--vino); }
+.precios { list-style: none; padding: 0; margin: 0 0 18px; }
+.precios li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.25); font-weight: 700; }
+.precios li span:last-child { font-family: 'Fraunces', serif; font-size: 1.25rem; color: var(--lima); }
+.nota { font-size: 0.85rem; opacity: 0.85; }
+
+/* --- Valores (ex "Pacto SOS Can") --- */
+.valor { text-align: left; }
+.valor__icono {
+  display: grid; place-items: center;
+  width: 84px; height: 84px; border-radius: 50%;
+  background: var(--rosa); color: var(--vino);
+  font-size: 2.1rem; margin: 0 0 20px;
+}
+.valor__label { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.5rem; line-height: 1.7rem; margin-bottom: 8px; }
+.valor p { color: var(--gray); margin: 0; max-width: 15rem; }
+
+/* --- Pasos numerados --- */
+.pasos { display: grid; grid-template-columns: 1fr; gap: 28px; list-style: none; padding: 0; margin: 0; }
+@media (min-width: 768px) { .pasos { grid-template-columns: 1fr 1fr; } .pasos--3 { grid-template-columns: repeat(3, 1fr); } }   /* 3 pasos = 3 columnas ya en tablet: con 2 quedaba uno huérfano abajo */
+.paso { text-align: left; }
+.paso__num {
+  display: flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px; margin: 0 0 16px;
+  background: var(--lima); color: var(--vino);
+  border: 2px solid var(--vino); border-radius: 50%;
+  font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.5rem;
+}
+.paso h3 { margin-bottom: 8px; }
+.paso p { color: var(--gray); margin: 0; }
+.valor p, .paso p { text-wrap: pretty; }
+
+/* Desde desktop, valores y pasos se centran COMPLETOS (ícono/número, título y texto), alineados
+   con el título de sección centrado. Va después de las reglas base para que la cascada no las pise
+   (antes solo se centraba el párrafo y el ícono y el título quedaban a la izquierda). */
+@media (min-width: 992px) {
+  .valor, .paso, .pasos__titulo { text-align: center; }
+  .valor__icono { margin: 0 auto 20px; }
+  .paso__num { margin: 0 auto 16px; }
+  .valor p, .paso p { text-align: center; }   /* el p tiene text-align: left global: hay que pisarlo explícito */
+  .valor p { margin: 0 auto; }
+  .paso p { max-width: 20rem; margin: 0 auto; }
+}
+
+/* --- Números destacados --- */
+.numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; list-style: none; padding: 0; margin: 0; }
+@media (min-width: 992px) { .numeros { grid-template-columns: repeat(4, 1fr); } }
+.numero__valor { display: block; font-family: 'Fraunces', serif; font-weight: 700; font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1; color: var(--lima); }
+.numero__texto { display: block; margin-top: 6px; font-weight: 700; color: #fff; }
+@media (min-width: 992px) { .numeros { text-align: center; } }
+
+/* --- Línea de tiempo --- */
+.linea-tiempo { list-style: none; margin: 8px 0 0; padding: 0; }
+.hito { position: relative; padding: 0 0 30px 40px; margin-left: 8px; border-left: 3px solid var(--rosa); }
+.hito:last-child { border-left-color: transparent; padding-bottom: 0; }
+/* aceituna como hito */
+.hito::before {
+  content: "";
+  position: absolute;
+  left: -17px;
+  top: -2px;
+  width: 30px;
+  height: 36px;
+  background: url('../img/logo-icono.svg') center / contain no-repeat;
+}
+.hito__anio { display: block; font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.25rem; color: var(--forest); margin-bottom: 2px; }
+.hito h3 { font-size: 1.1rem; margin: 0 0 4px; }
+.hito p { color: var(--gray); margin: 0; }
+
+/* --- Catálogo de Productos: pestañas por familia (nav-pills) + tarjetas ---
+   Mismo componente que las pestañas de Inicio (y que adopción en SOS Can). Sin foto por producto:
+   cada familia se identifica con un ícono de Bootstrap Icons. */
+.catalogo__familias {                     /* mobile/tablet: una sola fila que se desliza de costado */
+  flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity;
+  padding: 4px 2px 14px; margin-bottom: 28px; scrollbar-width: thin;
+}
+.catalogo__familias .nav-item { flex: 0 0 auto; scroll-snap-align: start; }
+.catalogo__familias .nav-link { display: flex; align-items: center; gap: 8px; padding: 8px 16px; font-size: 0.95rem; white-space: nowrap; }
+/* Íconos de familia más presentes: más grandes y con el trazo engrosado.
+   Bootstrap Icons es una fuente: el grosor se suma con 4 sombras del mismo color corridas 0,4 px
+   (arriba, abajo, izquierda, derecha). Es CSS estándar: no hace falta un prefijo de navegador. */
+.catalogo__familias .nav-link .bi {
+  font-size: 1.25rem; line-height: 1;
+  text-shadow: 0.4px 0 currentColor, -0.4px 0 currentColor, 0 0.4px currentColor, 0 -0.4px currentColor;
+}
+.catalogo__cant { font-size: 0.75rem; font-weight: 800; line-height: 1.5; padding: 0 8px; border-radius: 999px; background: var(--rosa); color: var(--vino); }   /* 11,2:1 */
+@media (min-width: 992px) {               /* desktop: entran todas, centradas como el título */
+  .catalogo__familias { flex-wrap: wrap; justify-content: center; overflow: visible; padding-bottom: 0; margin-bottom: 40px; }
+}
+
+.familia__cabecera { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 24px; }
+.familia__texto { flex: 1 1 12rem; }
+.familia__icono {
+  flex: 0 0 auto; display: grid; place-items: center;
+  width: 76px; height: 76px; border-radius: 50%;
+  background: var(--rosa); color: var(--vino); font-size: 2.4rem;
+}
+.familia__icono .bi { line-height: 1; text-shadow: 0.7px 0 currentColor, -0.7px 0 currentColor, 0 0.7px currentColor, 0 -0.7px currentColor; }
+.familia__cabecera h3 { margin: 0 0 2px; }
+.familia__cabecera p { margin: 0; color: var(--gray); }
+.familia__cta { flex: 0 0 auto; }   /* arriba, junto al nombre de la familia: en desktop a la derecha, en mobile pasa abajo */
+
+.producto {
+  height: 100%; display: flex; flex-direction: column; gap: 10px;
+  background: var(--crema); border: 1px solid rgba(51,11,11,0.08); border-radius: 14px; padding: 18px 18px 20px;
+}
+.producto__marca {                        /* sello de marca: lima con texto vino (12,5:1) */
+  align-self: flex-start; margin: 0; padding: 3px 10px; border-radius: 999px;
+  background: var(--lima); color: var(--vino);
+  font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.producto__nombre { font-size: 1.02rem; line-height: 1.3; margin: 0; color: var(--vino); }
+.producto__medidas { margin: auto 0 0; font-size: 0.88rem; color: var(--gray); }   /* texto simple "500 g · 1 kg": sin forma de botón. 7,7:1 sobre crema */
+.producto__consultar { margin: auto 0 0; font-size: 0.85rem; color: var(--gray); }   /* 7,7:1 sobre crema */
+
+/* --- Galería con foto + epígrafe --- */
+.galeria-foto { margin: 0; }
+.galeria-foto img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 16px; background: var(--rosa); }
+.galeria-foto figcaption { margin-top: 8px; font-weight: 700; font-size: 0.9rem; color: var(--forest); }
+
+/* --- Accordion de Bootstrap con paleta de marca --- */
+.accordion {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-border-color: transparent;
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-active-bg: transparent;
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 3px var(--rosa);
+  --bs-accordion-btn-active-icon: var(--bs-accordion-btn-icon);   /* el chevron no cambia a azul al abrir */
+  --bs-accordion-btn-padding-y: 1.05rem;
+  --bs-accordion-btn-padding-x: 1.1rem;
+  --bs-accordion-body-padding-x: 1.1rem;
+}
+.accordion-item { border: none; border-radius: 14px !important; overflow: hidden; margin-bottom: 12px; }
+.accordion-button { font-weight: 700; font-size: 1rem; background: transparent; }
+.accordion-button:not(.collapsed) { box-shadow: none; }
+/* La respuesta arranca pegada a la pregunta (Bootstrap suma su padding de 1rem al del botón:
+   quedaban ~33 px de aire) y cierra con el mismo margen que tiene arriba la pregunta */
+.accordion-body { padding-top: 0; padding-bottom: 1.05rem; }
+.accordion-body > :last-child { margin-bottom: 0; }
+.accordion-item:nth-child(odd) { background: var(--lima); }
+.accordion-item:nth-child(odd) .accordion-button { color: var(--vino); }
+.accordion-item:nth-child(odd) .accordion-body { color: var(--black); }
+.accordion-item:nth-child(even) { background: var(--naranja); }
+.accordion-item:nth-child(even) .accordion-button { color: var(--vino); }
+.accordion-item:nth-child(even) .accordion-body { color: var(--black); }
+
+/* --- Formulario --- */
+.formulario { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 768px) { .formulario { grid-template-columns: 1fr 1fr; } }
+.formulario__campo { display: flex; flex-direction: column; gap: 6px; }
+.formulario__campo.ancho-completo { grid-column: 1 / -1; }
+.formulario label { font-weight: 700; font-size: 0.9rem; color: var(--forest); margin-bottom: 0; }   /* margin 0: pisa el de .form-label, el espacio lo da el gap */
+/* Campos con clases de Bootstrap (form-control / form-select) + estilo propio encima.
+   background-color (no el atajo background) para no borrar la flechita del form-select. */
+.formulario input, .formulario textarea, .formulario select {
+  font-family: inherit; font-size: 1rem; padding: 12px 14px; color: var(--black);
+  border: 2px solid var(--rosa); border-radius: 10px; background-color: #fff;
+}
+.formulario select { padding-right: 40px; }
+.formulario input:focus, .formulario textarea:focus, .formulario select:focus { outline: none; border-color: var(--forest); box-shadow: 0 0 0 3px var(--rosa); }
+.formulario input:invalid:not(:placeholder-shown), .formulario textarea:invalid:not(:placeholder-shown) { border-color: #8f1f19; }
+.formulario__error { font-size: 0.8rem; color: #8f1f19; display: none; }
+.formulario input:invalid:not(:placeholder-shown) ~ .formulario__error,
+.formulario textarea:invalid:not(:placeholder-shown) ~ .formulario__error { display: block; }
+.formulario__aviso { grid-column: 1 / -1; background: var(--lima); color: var(--vino); border-radius: 10px; padding: 14px 16px; font-weight: 700; display: none; }
+.formulario__aviso.visible { display: block; }
+.formulario__aviso--error { background: #fff; color: #8f1f19; border: 2px solid #8f1f19; }   /* 8,8:1 */
+.formulario button[disabled], .pie__form button[disabled] { cursor: wait; }
+
+/* --- Mapa --- */
+.mapa { position: relative; overflow: hidden; height: 100%; min-height: 320px; }
+.mapa iframe { width: 100%; height: 100%; min-height: 320px; border: 0; }
+
+/* --- Tira de marcas (marquesina animada) --- */
+.tira-marcas { background: var(--lima); color: var(--vino); padding: 22px 0; overflow: hidden; }
+.tira-marcas__titulo { text-align: center; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; margin: 0 0 14px; }
+.tira-marcas__lista { display: inline-flex; gap: 64px; white-space: nowrap; padding-left: 64px; animation: marquee 30s linear infinite; }
+.tira-marcas__lista span { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.35rem; color: var(--vino); }
+
+/* --- Footer --- */
+.pie { background: var(--rosa); color: var(--black); border-top: 1px solid rgba(51,11,11,0.15); }
+.pie__card { max-width: var(--content-max); margin: 0 auto; padding: clamp(36px, 5vw, 60px) clamp(20px, 4vw, 56px); }
+.pie__top { display: grid; grid-template-columns: 1fr; gap: 22px; padding-bottom: 30px; }
+.pie__top > * { min-width: 0; }
+@media (min-width: 768px) { .pie__top { grid-template-columns: minmax(0, 340px) 1fr; gap: 32px; align-items: start; } }
+.pie__lema { color: var(--vino); font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.15; margin: 0; }
+.pie__cta p { color: var(--vino); font-weight: 700; margin: 0 0 12px; }
+.pie__form { display: flex; align-items: center; gap: 6px; background: #fff; border: 1px solid rgba(51,11,11,0.25); border-radius: 999px; padding: 5px 5px 5px 18px; max-width: 600px; }
+.pie__form input { flex: 1; min-width: 0; background: none; border: none; color: var(--black); font-family: inherit; font-size: 0.95rem; padding: 9px 0; }
+.pie__form input::placeholder { color: var(--gray); }
+.pie__form input:focus { outline: none; box-shadow: none; }   /* sin el halo azul de .form-control: el foco lo marca .pie__form:focus-within */
+.pie__form:focus-within { box-shadow: 0 0 0 3px var(--rosa); }
+.pie__form .boton { border-radius: 999px; white-space: nowrap; padding: 10px 22px; font-size: 0.9rem; }
+.pie__ok { display: none; color: var(--vino); font-weight: 700; font-size: 0.9rem; margin: 8px 2px 0; }
+.pie__ok.visible { display: block; }
+.pie__ok--error { color: #8f1f19; }   /* 5,6:1 sobre rosa */
+.pie__cols { display: grid; grid-template-columns: 1fr; gap: 26px 20px; padding: 30px 0; border-top: 1px solid rgba(51,11,11,0.15); }
+@media (min-width: 480px) { .pie__cols { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 768px) { .pie__cols { grid-template-columns: 1.3fr 1fr 1fr 1fr; } }
+.pie__col h3 { color: var(--vino); font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 14px; }
+.pie__col a, .pie__col p, .pie__col address { display: block; color: var(--black); font-size: 0.92rem; line-height: 1.4; margin: 0 0 9px; font-style: normal; overflow-wrap: break-word; }
+.pie__col .bi { color: var(--vino); margin-right: 6px; }
+.pie__redes { display: flex; gap: 10px; }
+.pie__redes a { display: grid; place-items: center; width: 42px; height: 42px; margin: 0; border-radius: 50%; background: var(--vino); color: #fff; font-size: 1.15rem; transition: background .15s ease, color .15s ease; }
+.pie__redes .bi { color: inherit; margin: 0; }
+.pie__redes a:focus-visible { background: var(--lima); color: var(--vino); outline: 3px solid var(--vino); outline-offset: 2px; }
+.pie__abajo { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid rgba(51,11,11,0.15); font-size: 0.8rem; color: var(--gray); }
+@media (min-width: 768px) { .pie__abajo { flex-direction: row; justify-content: space-between; align-items: center; } }
+.pie__legal { margin: 0; }
+@media (hover: hover) {
+  .pie__col a:hover { color: var(--vino); text-decoration: underline; }
+  .pie__redes a:hover { background: var(--lima); color: var(--vino); }
+}
+@media (max-width: 767.98px) {
+  .pie__col a:active { color: var(--vino); }
+  .pie__redes a:active { background: var(--lima); color: var(--vino); }
+}
+
+/* --- Horarios (bloque de Contacto sobre fondo oliva oscuro) --- */
+.horarios { list-style: none; padding: 0; margin: 0; max-width: 24rem; }
+.horarios li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.25); font-weight: 700; }
+.horarios li span:last-child { color: var(--lima); }
+.franja__bloque h3 { color: #fff; margin: 8px 0 8px; }
+
+/* --- Footer: spot decorativo (solo desktop ancho) y links legales, como en SOS Can --- */
+.pie__cta { position: relative; }
+.pie__spot { position: absolute; right: 0; bottom: -16px; width: 120px; height: auto; pointer-events: none; display: none; opacity: 0.9; }
+@media (min-width: 1200px) {
+  .pie__spot { display: block; width: clamp(110px, 10vw, 150px); }
+  .pie__cta { padding-right: clamp(130px, 12vw, 170px); }
+}
+.pie__legal-links { margin: 0; display: flex; gap: 18px; }
+.pie__legal-links a { color: var(--gray); text-decoration: none; }
+@media (hover: hover) { .pie__legal-links a:hover { color: var(--vino); text-decoration: underline; } }
+@media (max-width: 767.98px) { .pie__legal-links a:active { color: var(--vino); } }
+
+/* --- Foco visible global (vino sobre claro, lima sobre oscuro) y hover del CTA del nav --- */
+:focus-visible { outline: 3px solid var(--vino); outline-offset: 2px; }
+.seccion--oscura :focus-visible, .franja__bloque :focus-visible { outline-color: var(--lima); }
+@media (hover: hover) { .nav__cta:hover { background: var(--lima); color: var(--vino); } }
